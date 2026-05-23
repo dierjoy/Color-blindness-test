@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>色盲测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #4A90D9;
+            --primary-dark: #357ABD;
+            --success: #27AE60;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --text: #2C3E50;
+            --text-light: #7F8C8D;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 首页 */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .home-page .logo {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .home-page h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .home-page .subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .version-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .version-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: left;
+        }
+
+        .version-card:active {
+            transform: scale(0.98);
+        }
+
+        .version-card .title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .version-card .desc {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .version-card .count {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .version-card.combo {
+            border: 1.5px solid var(--success);
+        }
+
+        .version-card.combo .count {
+            background: var(--success);
+        }
+
+        .image-wrapper {
+            position: relative;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 320px;
+            overflow: hidden;
+        }
+
+        .image-wrapper canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .test-header {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            z-index: 10;
+        }
+
+        .test-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .test-header .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #E0E0E0;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .test-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px;
+        }
+
+        .question-hint {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        /* 测试页面 */
+        .test-page {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .test-header {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            z-index: 10;
+        }
+
+        .test-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .test-header .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #E0E0E0;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .test-body {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px 16px;
+            gap: 24px;
+        }
+
+        .test-image-area {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .test-control-area {
+            flex: 1;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .question-hint {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .answer-section {
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .answer-section label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .answer-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .answer-input-row input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .answer-input-row input:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:active {
+            background: var(--primary-dark);
+        }
+
+        .submit-btn:disabled {
+            background: #BDC3C7;
+            cursor: not-allowed;
+        }
+
+        .skip-btn {
+            display: block;
+            margin: 16px auto 0;
+            background: none;
+            border: 1px solid #E0E0E0;
+            color: var(--text-light);
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .mark-btn {
+            display: block;
+            margin: 10px auto 0;
+            background: none;
+            border: 1.5px solid var(--warning);
+            color: var(--warning);
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .mark-btn.marked {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            max-width: 340px;
+            margin-bottom: 12px;
+        }
+
+        .next-btn {
+            flex: 1;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .next-btn:disabled {
+            background: #BDC3C7;
+            cursor: not-allowed;
+        }
+
+        /* 笔记区域 */
+        .note-section {
+            width: 100%;
+            max-width: 340px;
+            margin-top: 16px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        }
+
+        .note-section .note-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .note-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .note-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .note-row label {
+            font-size: 13px;
+            color: var(--text-light);
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .note-row input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1.5px solid #E0E0E0;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .note-row input:focus {
+            border-color: var(--primary);
+        }
+
+        .note-row input:disabled {
+            background: #F9F9F9;
+            color: var(--text-light);
+        }
+
+        /* 反馈 */
+        .feedback {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: #E8F8F0;
+            color: var(--success);
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: #FDEDEC;
+            color: var(--danger);
+        }
+
+        .feedback .icon {
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+
+        .feedback .text {
+            font-size: 14px;
+        }
+
+        /* 结果页面 */
+        .result-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-page .result-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .result-page h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .result-page .score {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 16px 0;
+        }
+
+        .result-page .score-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .result-detail {
+            margin: 24px 0;
+            width: 100%;
+            max-width: 340px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .result-detail h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #F0F0F0;
+            font-size: 13px;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item .num {
+            width: 32px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .result-item .thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .result-item .your-answer {
+            flex: 1;
+            color: var(--text);
+        }
+
+        .result-item .correct-answer {
+            color: var(--text-light);
+            margin-right: 8px;
+        }
+
+        .result-item .status {
+            font-size: 16px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .result-actions button {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: var(--card);
+            color: var(--primary);
+            border: 1px solid var(--primary) !important;
+        }
+
+        /* 笔记汇总 */
+        .note-summary {
+            margin: 16px 0;
+            width: 100%;
+            max-width: 340px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .note-summary h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .note-summary .version-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 10px;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #E8E8E8;
+        }
+
+        .note-summary .version-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .note-card {
+            background: #F8F9FB;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .note-card .note-num {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .note-card .note-field {
+            color: var(--text-light);
+        }
+
+        .note-card .note-field span {
+            color: var(--text);
+        }
+
+        .export-btn {
+            background: var(--success);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .export-btn:active {
+            background: #219A52;
+        }
+
+        /* 首页错题本入口 */
+        .wrong-entry {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .wrong-entry-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 12px;
+            background: var(--card);
+            border: 1.5px solid var(--warning);
+            color: var(--warning);
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .wrong-entry-btn:active {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .wrong-entry-btn .badge {
+            background: var(--warning);
+            color: #fff;
+            font-size: 12px;
+            padding: 1px 8px;
+            border-radius: 10px;
+        }
+
+        /* 错题本页面 */
+        .wrong-page {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .wrong-header {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            z-index: 10;
+        }
+
+        .wrong-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .wrong-header .title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .wrong-body {
+            flex: 1;
+            padding: 16px;
+        }
+
+        .wrong-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 16px;
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+
+        .wrong-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--card);
+            color: var(--text-light);
+            border: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .wrong-tab.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .wrong-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wrong-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 12px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        }
+
+        .wrong-card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .wrong-card-top img {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .wrong-card-info {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .wrong-card-info .id-tag {
+            display: inline-block;
+            background: #FFF3E0;
+            color: var(--warning);
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .wrong-card-info .answer-text {
+            color: var(--text-light);
+        }
+
+        .wrong-card-info .answer-text span {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .wrong-card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .wrong-card-actions button {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-review {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-remove {
+            background: #FDEDEC;
+            color: var(--danger);
+        }
+
+        .wrong-empty {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .wrong-empty .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        /* 隐藏所有页面 */
+        .page-hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<!-- 首页 -->
+<div class="home-page" id="homePage">
+    <div class="logo">👁️</div>
+    <h1>色盲测试</h1>
+    <p class="subtitle">本测试基于石原色盲检测图<br>请选择测试版本开始检测</p>
+    <div class="version-cards">
+        <div class="version-card" onclick="startTest(5)">
+            <div class="title">📖 版本 5</div>
+            <div class="desc">经典色觉检测图，包含数字识别、图形辨识和动物图案</div>
+            <span class="count">65 题</span>
+        </div>
+        <div class="version-card" onclick="startTest(6)">
+            <div class="title">📖 版本 6</div>
+            <div class="desc">进阶色觉检测图，包含数字、图形、动物和颜色辨识</div>
+            <span class="count">48 题</span>
+        </div>
+        <div class="version-card combo" onclick="startTest('all')">
+            <div class="title">📋 全部随机测试（版本5 + 版本6）</div>
+            <div class="desc">两个版本混合随机打乱，答案区域自动遮挡，提交后可揭示原图</div>
+            <span class="count">113 题</span>
+        </div>
+    </div>
+    <div class="wrong-entry">
+        <button class="wrong-entry-btn" onclick="openWrongBook()">
+            📒 错题本 <span class="badge" id="wrongBadge">0</span>
+        </button>
+    </div>
+</div>
+<div class="test-page" id="testPage">
+    <div class="test-header">
+        <button class="back-btn" onclick="goHome()">← 退出</button>
+        <span class="progress-text" id="progressText">1 / 49</span>
+        <button class="back-btn" onclick="exportNotes()" style="color:var(--success);">导出笔记</button>
+    </div>
+    <div class="progress-bar">
+        <div class="fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="test-body">
+        <div class="test-image-area">
+            <p class="question-hint" id="questionHint">请说出你看到的数字或图案</p>
+            <div class="image-wrapper" id="imageWrapper">
+                <canvas id="testCanvas" style="display:none;"></canvas>
+                <img id="testImage" src="" alt="测试图">
+            </div>
+            <div class="feedback" id="feedback">
+                <div class="icon" id="feedbackIcon"></div>
+                <div class="text" id="feedbackText"></div>
+            </div>
+        </div>
+        <div class="test-control-area">
+            <div class="answer-section" id="answerSection">
+                <label>输入你看到的内容</label>
+                <div class="answer-input-row">
+                    <input type="text" id="answerInput" placeholder="输入答案..." autocomplete="off">
+                    <button class="submit-btn" id="submitBtn" onclick="submitAnswer()">确定</button>
+                </div>
+                <div class="nav-btns">
+                    <button class="next-btn" id="prevBtn" onclick="prevQuestion()">← 上一题</button>
+                    <button class="next-btn" id="nextBtn" onclick="nextQuestion()" disabled>下一题 →</button>
+                </div>
+                <button class="skip-btn" id="skipBtn" onclick="skipAnswer()">看不清，跳过</button>
+                <button class="mark-btn" id="markBtn" onclick="toggleMark()">👁 标记看不清</button>
+            </div>
+            <div class="note-section" id="noteSection">
+                <div class="note-title">📝 测试笔记</div>
+                <div class="note-row">
+                    <label>主要颜色</label>
+                    <input type="text" id="noteColor" placeholder="图中主要颜色..." autocomplete="off">
+                </div>
+                <div class="note-row">
+                    <label>能看见什么</label>
+                    <input type="text" id="noteSee" placeholder="你看到了什么..." autocomplete="off">
+                </div>
+                <div class="note-row">
+                    <label>结果是什么</label>
+                    <input type="text" id="noteResult" placeholder="你认为的结果..." autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 结果页面 -->
+<div class="result-page" id="resultPage">
+    <div class="result-icon" id="resultIcon"></div>
+    <h2 id="resultTitle">测试完成</h2>
+    <div class="score" id="resultScore">0/0</div>
+    <div class="score-label">正确题数 / 总题数</div>
+    <div class="result-detail" id="resultDetail">
+        <h3>答题详情</h3>
+    </div>
+    <div class="result-actions">
+        <button class="btn-outline" onclick="goHome()">返回首页</button>
+        <button class="btn-primary" onclick="retryTest()">重新测试</button>
+    </div>
+    <div class="note-summary" id="noteSummary">
+        <h3>📝 笔记汇总</h3>
+    </div>
+    <button class="export-btn" onclick="exportNotes()">📥 导出笔记</button>
+</div>
+
+<!-- 错题本页面 -->
+<div class="wrong-page" id="wrongPage">
+    <div class="wrong-header">
+        <button class="back-btn" onclick="goHome()">← 返回</button>
+        <span class="title">📒 错题本</span>
+        <button class="back-btn" onclick="startWrongTest()" style="color:var(--success);">🎯 开始错题测试</button>
+    </div>
+    <div class="wrong-body">
+        <div class="wrong-tabs">
+            <button class="wrong-tab active" id="wrongTab5" onclick="switchWrongTab(5)">版本 5</button>
+            <button class="wrong-tab" id="wrongTab6" onclick="switchWrongTab(6)">版本 6</button>
+        </div>
+        <div class="wrong-list" id="wrongList"></div>
+    </div>
+</div>
+
+<script>
+// ===== 测试数据 =====
+const testData = {
+    5: [
+        { file: "5-1-98.jpg", answer: "98" },
+        { file: "5-2-291.jpg", answer: "291" },
+        { file: "5-3-628.jpg", answer: "628" },
+        { file: "5-4-88.jpg", answer: "88" },
+        { file: "5-5-69.jpg", answer: "69" },
+        { file: "5-6-60.jpg", answer: "60" },
+        { file: "5-7-98.jpg", answer: "98" },
+        { file: "5-8-816.jpg", answer: "816" },
+        { file: "5-9-9.jpg", answer: "9" },
+        { file: "5-10-286.jpg", answer: "286" },
+        { file: "5-11-62.jpg", answer: "62" },
+        { file: "5-12-29.jpg", answer: "29" },
+        { file: "5-13-60.jpg", answer: "60" },
+        { file: "5-14-五角星.jpg", answer: "五角星" },
+        { file: "5-15-三角形圆形.jpg", answer: "三角形圆形" },
+        { file: "5-16-五角星.jpg", answer: "五角星" },
+        { file: "5-17-圆形圆形.jpg", answer: "圆形圆形" },
+        { file: "5-18-圆形.jpg", answer: "圆形" },
+        { file: "5-19-圆形三角形.jpg", answer: "圆形三角形" },
+        { file: "5-20-三角形圆形三角形.jpg", answer: "三角形圆形三角形" },
+        { file: "5-21-正方形三角形.jpg", answer: "正方形三角形" },
+        { file: "5-22-圆形五角星.jpg", answer: "圆形五角星" },
+        { file: "5-23-壶.jpg", answer: "壶" },
+        { file: "5-24-眼镜.jpg", answer: "眼镜" },
+        { file: "5-25-圆形剪刀.jpg", answer: "圆形剪刀" },
+        { file: "5-26-杯.jpg", answer: "杯" },
+        { file: "5-27-鱼.jpg", answer: "鱼" },
+        { file: "5-28-鹅.jpg", answer: "鹅" },
+        { file: "5-29-燕子.jpg", answer: "燕子" },
+        { file: "5-30-蝴蝶.jpg", answer: "蝴蝶" },
+        { file: "5-31-蜻蜓.jpg", answer: "蜻蜓" },
+        { file: "5-32-鸽子.jpg", answer: "鸽子" },
+        { file: "5-33-牛.jpg", answer: "牛" },
+        { file: "5-34-狗.jpg", answer: "狗" },
+        { file: "5-35-羊.jpg", answer: "羊" },
+        { file: "5-36-伞.jpg", answer: "伞" },
+        { file: "5-37-熊猫.jpg", answer: "熊猫" },
+        { file: "5-38-899022.jpg", answer: "899022" },
+        { file: "5-39-621989.jpg", answer: "621989" },
+        { file: "5-40-812.jpg", answer: "812" },
+        { file: "5-41-908.jpg", answer: "908" },
+        { file: "5-42-6098.jpg", answer: "6098" },
+        { file: "5-43-8609.jpg", answer: "8609" },
+        { file: "5-44-698.jpg", answer: "698" },
+        { file: "5-45-6289.jpg", answer: "6289" },
+        { file: "5-46-2901.jpg", answer: "2901" },
+        { file: "5-47-899.jpg", answer: "899" },
+        { file: "5-48-602.jpg", answer: "602" },
+        { file: "5-49-820.jpg", answer: "820" },
+        { file: "5-50-2619.jpg", answer: "2619" },
+        { file: "5-51-606.jpg", answer: "606" },
+        { file: "5-52-99.jpg", answer: "99" },
+        { file: "5-53-60.jpg", answer: "60" },
+        { file: "5-54-266.jpg", answer: "266" },
+        { file: "5-55-928.jpg", answer: "928" },
+        { file: "5-56-68.jpg", answer: "68" },
+        { file: "5-57-26.jpg", answer: "26" },
+        { file: "5-58-16.jpg", answer: "16" },
+        { file: "5-59-圆形.jpg", answer: "圆形" },
+        { file: "5-60-圆形正方形.jpg", answer: "圆形正方形" },
+        { file: "5-61-圆形三角形.jpg", answer: "圆形三角形" },
+        { file: "5-62-正方形圆形.jpg", answer: "正方形圆形" },
+        { file: "5-63-三角形圆形.jpg", answer: "三角形圆形" },
+        { file: "5-64-三角形正方形.jpg", answer: "三角形正方形" },
+        { file: "5-65-圆形圆形.jpg", answer: "圆形圆形" }
+    ],
+    6: [
+        { file: "6-1-606.jpg", answer: "606" },
+        { file: "6-2-29.jpg", answer: "29" },
+        { file: "6-3-69.jpg", answer: "69" },
+        { file: "6-4-88.jpg", answer: "88" },
+        { file: "6-5-60.jpg", answer: "60" },
+        { file: "6-6-162.jpg", answer: "162" },
+        { file: "6-7-916.jpg", answer: "916" },
+        { file: "6-8-56.jpg", answer: "56" },
+        { file: "6-9-628.jpg", answer: "628" },
+        { file: "6-10-602.jpg", answer: "602" },
+        { file: "6-11-268.jpg", answer: "268" },
+        { file: "6-12-985.jpg", answer: "985" },
+        { file: "6-13-6289.jpg", answer: "6289" },
+        { file: "6-14-6098.jpg", answer: "6098" },
+        { file: "6-15-2901.jpg", answer: "2901" },
+        { file: "6-16-8609.jpg", answer: "8609" },
+        { file: "6-17-大熊猫.jpg", answer: "大熊猫" },
+        { file: "6-18-三角形圆形.jpg", answer: "三角形圆形" },
+        { file: "6-19-圆形.jpg", answer: "圆形" },
+        { file: "6-20-牛.jpg", answer: "牛" },
+        { file: "6-21-蜻蜓.jpg", answer: "蜻蜓" },
+        { file: "6-22-鹅.jpg", answer: "鹅" },
+        { file: "6-23-金鱼.jpg", answer: "金鱼" },
+        { file: "6-24-燕子.jpg", answer: "燕子" },
+        { file: "6-25-羊.jpg", answer: "羊" },
+        { file: "6-26-兔子.jpg", answer: "兔子" },
+        { file: "6-27-蝴蝶.jpg", answer: "蝴蝶" },
+        { file: "6-28-圆形剪刀.jpg", answer: "圆形剪刀" },
+        { file: "6-29-899022.jpg", answer: "899022" },
+        { file: "6-30-621989.jpg", answer: "621989" },
+        { file: "6-31-红色.jpg", answer: "红色" },
+        { file: "6-32-绿色.jpg", answer: "绿色" },
+        { file: "6-32-黄色.jpg", answer: "黄色" },
+        { file: "6-33-蓝色.jpg", answer: "蓝色" },
+        { file: "6-35-紫色.jpg", answer: "紫色" },
+        { file: "6-36-两颗星星.jpg", answer: "两颗星星" },
+        { file: "6-37-522.jpg", answer: "522" },
+        { file: "6-38-825.jpg", answer: "825" },
+        { file: "6-39-58.jpg", answer: "58" },
+        { file: "6-40-09.jpg", answer: "09" },
+        { file: "6-41-三角形正方形.jpg", answer: "三角形正方形" },
+        { file: "6-42-86.jpg", answer: "86" },
+        { file: "6-43-壶.jpg", answer: "壶" },
+        { file: "6-44-21.jpg", answer: "21" },
+        { file: "6-45-52.jpg", answer: "52" },
+        { file: "6-46-69.jpg", answer: "69" },
+        { file: "6-47-圆形圆形.jpg", answer: "圆形圆形" },
+        { file: "6-48-正方形三角形.jpg", answer: "正方形三角形" }
+    ]
+};
+
+// ===== 状态 =====
+let currentVersion = 5;
+let currentIndex = 0;
+let questions = [];
+let results = [];
+let isAnswered = false;
+// 笔记存储：{ 5: [{...}], 6: [{...}] }
+let allNotes = { 5: [], 6: [] };
+
+// ===== 错题本 =====
+// 数据格式：{ 5: ["5-1", "5-14", ...], 6: ["6-1", ...] }
+// 用 localStorage 持久化
+let wrongBook = loadWrongBook();
+let currentWrongTab = 5;
+let currentMarked = false; // 当前题是否已标记
+
+function loadWrongBook() {
+    try {
+        const saved = localStorage.getItem('colorBlind_wrongBook');
+        if (saved) return JSON.parse(saved);
+    } catch(e) {}
+    return { 5: [], 6: [] };
+}
+
+function saveWrongBook() {
+    localStorage.setItem('colorBlind_wrongBook', JSON.stringify(wrongBook));
+    updateWrongBadge();
+}
+
+function updateWrongBadge() {
+    const total = (wrongBook[5] || []).length + (wrongBook[6] || []).length;
+    document.getElementById('wrongBadge').textContent = total;
+}
+
+// 从文件名提取版本-编号，如 "5-14-五角星.jpg" -> "5-14"
+function getFileId(file) {
+    const parts = file.replace('.jpg', '').split('-');
+    return parts[0] + '-' + parts[1];
+}
+
+// 切换标记看不清
+function toggleMark() {
+    const q = questions[currentIndex];
+    const fid = getFileId(q.file);
+    const ver = isComboMode ? (q.file.startsWith('5-') ? 5 : 6) : currentVersion;
+    const idx = wrongBook[ver].indexOf(fid);
+
+    if (idx > -1) {
+        wrongBook[ver].splice(idx, 1);
+        currentMarked = false;
+    } else {
+        wrongBook[ver].push(fid);
+        currentMarked = true;
+    }
+    saveWrongBook();
+    updateMarkBtn();
+}
+
+function updateMarkBtn() {
+    const btn = document.getElementById('markBtn');
+    if (currentMarked) {
+        btn.textContent = '✓ 已标记看不清';
+        btn.classList.add('marked');
+    } else {
+        btn.textContent = '👁 标记看不清';
+        btn.classList.remove('marked');
+    }
+}
+
+// 打开错题本
+function openWrongBook() {
+    currentWrongTab = 5;
+    showPage('wrongPage');
+    document.getElementById('wrongTab5').classList.add('active');
+    document.getElementById('wrongTab6').classList.remove('active');
+    renderWrongList();
+}
+
+// 开始错题测试
+function startWrongTest() {
+    const wrongIds = wrongBook[currentWrongTab] || [];
+    if (wrongIds.length === 0) {
+        alert('当前版本没有错题！');
+        return;
+    }
+    
+    // 收集当前版本的错题
+    const wrongQuestions = wrongIds.map(fid => {
+        return testData[currentWrongTab].find(q => getFileId(q.file) === fid);
+    }).filter(item => item);
+    
+    if (wrongQuestions.length === 0) {
+        alert('没有找到对应的题目！');
+        return;
+    }
+    
+    // 开始测试
+    isComboMode = false;
+    currentVersion = currentWrongTab;
+    questions = wrongQuestions;
+    currentIndex = 0;
+    results = [];
+    isAnswered = false;
+    showPage('testPage');
+    showQuestion();
+}
+
+// 切换错题本标签
+function switchWrongTab(ver) {
+    currentWrongTab = ver;
+    document.getElementById('wrongTab5').classList.toggle('active', ver === 5);
+    document.getElementById('wrongTab6').classList.toggle('active', ver === 6);
+    renderWrongList();
+}
+
+// 渲染错题列表
+function renderWrongList() {
+    const list = document.getElementById('wrongList');
+    const ids = wrongBook[currentWrongTab] || [];
+
+    if (ids.length === 0) {
+        list.innerHTML = '<div class="wrong-empty"><div class="icon">📭</div>当前版本没有标记的题目</div>';
+        return;
+    }
+
+    let html = '';
+    ids.forEach(fid => {
+        // 找到对应的测试数据
+        const item = testData[currentWrongTab].find(q => getFileId(q.file) === fid);
+        if (!item) return;
+
+        html += `
+            <div class="wrong-card">
+                <div class="wrong-card-top">
+                    <img src="${item.file}" alt="错题图">
+                    <div class="wrong-card-info">
+                        <div class="id-tag">版本${currentWrongTab} · 编号${fid.split('-')[1]}</div>
+                        <div class="answer-text">正确答案：<span>${item.answer}</span></div>
+                    </div>
+                </div>
+                <div class="wrong-card-actions">
+                    <button class="btn-review" onclick="reviewWrong('${fid}')">🔍 复习</button>
+                    <button class="btn-remove" onclick="removeWrong('${fid}')">✕ 移除</button>
+                </div>
+            </div>
+        `;
+    });
+    list.innerHTML = html;
+}
+
+// 复习错题 — 弹出大图
+function reviewWrong(fid) {
+    const ver = currentWrongTab;
+    const item = testData[ver].find(q => getFileId(q.file) === fid);
+    if (!item) return;
+
+    // 复用测试页面显示单张图
+    currentVersion = ver;
+    questions = [item];
+    currentIndex = 0;
+    results = [];
+    isAnswered = false;
+    currentMarked = true; // 错题本的题已标记
+
+    showPage('testPage');
+    showQuestion();
+    updateMarkBtn();
+}
+
+// 从错题本移除
+function removeWrong(fid) {
+    const ver = currentWrongTab;
+    const idx = wrongBook[ver].indexOf(fid);
+    if (idx > -1) {
+        wrongBook[ver].splice(idx, 1);
+        saveWrongBook();
+        renderWrongList();
+    }
+}
+
+// ===== 页面控制 =====
+function showPage(id) {
+    ['homePage', 'testPage', 'resultPage', 'wrongPage'].forEach(p => {
+        document.getElementById(p).style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'flex';
+}
+
+function goHome() {
+    showPage('homePage');
+}
+
+// ===== 开始测试 =====
+let isComboMode = false; // 是否汇总测试
+
+function startTest(version) {
+    if (version === 'all') {
+        // 全部随机测试：版本5和版本6混合随机打乱
+        isComboMode = true;
+        currentVersion = 5;
+        questions = [...testData[5], ...testData[6]];
+        // Fisher-Yates 随机打乱
+        for (let i = questions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [questions[i], questions[j]] = [questions[j], questions[i]];
+        }
+    } else {
+        isComboMode = false;
+        currentVersion = version;
+        questions = [...testData[version]];
+    }
+    currentIndex = 0;
+    results = [];
+    isAnswered = false;
+    showPage('testPage');
+    showQuestion();
+}
+
+function retryTest() {
+    if (isComboMode) {
+        startTest('all');
+    } else {
+        startTest(currentVersion);
+    }
+}
+
+// ===== 显示题目 =====
+function showQuestion() {
+    if (currentIndex >= questions.length) {
+        showResult();
+        return;
+    }
+
+    const q = questions[currentIndex];
+    const total = questions.length;
+
+    document.getElementById('progressText').textContent = `${currentIndex + 1} / ${total}`;
+    document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+    // 动态更新当前版本（汇总模式下根据当前图片前缀判断）
+    if (isComboMode) {
+        currentVersion = q.file.startsWith('5-') ? 5 : 6;
+    }
+
+    // 图片加载与遮挡
+    const img = document.getElementById('testImage');
+    const canvas = document.getElementById('testCanvas');
+
+    // 所有模式：显示图片但隐藏底部10px答案区域
+    img.style.display = 'block';
+    canvas.style.display = 'none';
+    img.src = q.file;
+
+    const wrapper = document.getElementById('imageWrapper');
+    wrapper.style.maxHeight = '';
+    img.onload = function() {
+        const displayHeight = img.offsetHeight;
+        if (displayHeight > 10) {
+            wrapper.style.maxHeight = (displayHeight - 10) + 'px';
+        }
+    };
+
+    document.getElementById('answerInput').value = '';
+    document.getElementById('answerInput').disabled = false;
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('skipBtn').disabled = false;
+    document.getElementById('markBtn').disabled = false;
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('answerSection').style.display = 'block';
+    document.getElementById('questionHint').textContent = getHint(q.answer);
+    isAnswered = false;
+
+    // 上一题按钮始终可用，下一题按钮初始禁用（需确定后才启用）
+    document.getElementById('prevBtn').disabled = false;
+    document.getElementById('nextBtn').disabled = true;
+
+    // 初始化标记状态
+    const fid = getFileId(q.file);
+    const markVer = isComboMode ? (q.file.startsWith('5-') ? 5 : 6) : currentVersion;
+    currentMarked = wrongBook[markVer].includes(fid);
+    updateMarkBtn();
+
+    // 重置笔记输入
+    document.getElementById('noteColor').value = '';
+    document.getElementById('noteSee').value = '';
+    document.getElementById('noteResult').value = '';
+    document.getElementById('noteColor').disabled = false;
+    document.getElementById('noteSee').disabled = false;
+    document.getElementById('noteResult').disabled = false;
+
+    document.getElementById('answerInput').focus();
+}
+
+// 下一题
+function nextQuestion() {
+    // 保存笔记（用户可能在答题后继续编辑）
+    const lastResult = results[results.length - 1];
+    if (lastResult) {
+        lastResult.noteColor = document.getElementById('noteColor').value.trim();
+        lastResult.noteSee = document.getElementById('noteSee').value.trim();
+        lastResult.noteResult = document.getElementById('noteResult').value.trim();
+    }
+    currentIndex++;
+    showQuestion();
+}
+
+// 上一题
+function prevQuestion() {
+    if (currentIndex <= 0) return;
+    // 如果当前题已提交，删除结果
+    if (isAnswered && results.length > currentIndex) {
+        results.pop();
+    }
+    currentIndex--;
+    isAnswered = false;
+    showQuestion();
+}
+
+function getHint(answer) {
+    if (/^\d+$/.test(answer)) return '请说出你看到的数字';
+    if (['红色','绿色','黄色','蓝色','紫色'].includes(answer)) return '请说出你看到的颜色';
+    if (['五角星','圆形','三角形','正方形'].some(s => answer.includes(s))) return '请说出你看到的图形';
+    return '请说出你看到的图案';
+}
+
+// ===== 提交答案 =====
+function submitAnswer() {
+    if (isAnswered) return;
+
+    const input = document.getElementById('answerInput').value.trim();
+    if (!input) return;
+
+    isAnswered = true;
+    const q = questions[currentIndex];
+    const correct = input === q.answer;
+
+    const noteColor = document.getElementById('noteColor').value.trim();
+    const noteSee = document.getElementById('noteSee').value.trim();
+    const noteResult = document.getElementById('noteResult').value.trim();
+
+    results.push({
+        file: q.file,
+        answer: q.answer,
+        userAnswer: input,
+        correct: correct,
+        noteColor: noteColor,
+        noteSee: noteSee,
+        noteResult: noteResult
+    });
+
+    showFeedback(correct, q.answer);
+    document.getElementById('answerInput').disabled = true;
+    document.getElementById('submitBtn').disabled = true;
+    // 不禁用skipBtn，两个按钮独立
+    document.getElementById('nextBtn').disabled = false;
+    // 提交后显示全部图片
+    document.getElementById('imageWrapper').style.maxHeight = '';
+}
+
+function skipAnswer() {
+    if (isAnswered) return;
+    // 禁用跳过按钮，但允许继续答题
+    document.getElementById('skipBtn').disabled = true;
+}
+
+function showFeedback(correct, answer) {
+    const fb = document.getElementById('feedback');
+    const icon = document.getElementById('feedbackIcon');
+    const text = document.getElementById('feedbackText');
+
+    if (correct) {
+        fb.className = 'feedback correct';
+        fb.style.display = 'block';
+        icon.textContent = '✅';
+        text.textContent = '回答正确！';
+    } else {
+        fb.className = 'feedback wrong';
+        fb.style.display = 'block';
+        icon.textContent = '❌';
+        text.textContent = `回答错误，正确答案：${answer}`;
+    }
+}
+
+// ===== 结果页面 =====
+function showResult() {
+    // 保存笔记（汇总模式下按版本分开保存）
+    if (isComboMode) {
+        const v5Results = results.filter(r => r.file.startsWith('5-'));
+        const v6Results = results.filter(r => r.file.startsWith('6-'));
+        allNotes[5] = v5Results.map((r, i) => ({
+            index: i + 1, file: r.file, answer: r.answer, userAnswer: r.userAnswer,
+            correct: r.correct, noteColor: r.noteColor || '', noteSee: r.noteSee || '', noteResult: r.noteResult || ''
+        }));
+        allNotes[6] = v6Results.map((r, i) => ({
+            index: i + 1, file: r.file, answer: r.answer, userAnswer: r.userAnswer,
+            correct: r.correct, noteColor: r.noteColor || '', noteSee: r.noteSee || '', noteResult: r.noteResult || ''
+        }));
+    } else {
+        allNotes[currentVersion] = results.map((r, i) => ({
+            index: i + 1, file: r.file, answer: r.answer, userAnswer: r.userAnswer,
+            correct: r.correct, noteColor: r.noteColor || '', noteSee: r.noteSee || '', noteResult: r.noteResult || ''
+        }));
+    }
+
+    showPage('resultPage');
+
+    const total = results.length;
+    const correctCount = results.filter(r => r.correct).length;
+    const percent = Math.round((correctCount / total) * 100);
+
+    document.getElementById('resultScore').textContent = `${correctCount} / ${total}`;
+
+    let icon, title;
+    if (percent >= 90) {
+        icon = '🎉'; title = '色觉正常';
+    } else if (percent >= 70) {
+        icon = '⚠️'; title = '轻度色觉异常';
+    } else if (percent >= 50) {
+        icon = '🔶'; title = '中度色觉异常';
+    } else {
+        icon = '🔴'; title = '重度色觉异常';
+    }
+
+    document.getElementById('resultIcon').textContent = icon;
+    document.getElementById('resultTitle').textContent = title;
+
+    // 详情列表
+    const detail = document.getElementById('resultDetail');
+    let html = '<h3>答题详情</h3>';
+    results.forEach((r, i) => {
+        html += `
+            <div class="result-item">
+                <span class="num">${i + 1}</span>
+                <span class="your-answer">
+                    你的答案：${r.userAnswer}
+                    <br><span class="correct-answer">正确答案：${r.answer}</span>
+                </span>
+                <span class="status">${r.correct ? '✅' : '❌'}</span>
+            </div>
+        `;
+    });
+    detail.innerHTML = html;
+
+    // 笔记汇总
+    renderNoteSummary();
+}
+
+function renderNoteSummary() {
+    const container = document.getElementById('noteSummary');
+    let html = '<h3>📝 笔记汇总</h3>';
+
+    [5, 6].forEach(ver => {
+        const notes = allNotes[ver];
+        if (!notes || notes.length === 0) return;
+
+        html += `<div class="version-label">版本 ${ver}（${notes.length} 题）</div>`;
+        notes.forEach(n => {
+            const resultText = n.correct ? '✅ 正确' : `❌ 错误（正确：${n.answer}）`;
+            html += `
+                <div class="note-card">
+                    <div class="note-num">第 ${n.index} 题 · ${n.file}</div>
+                    <div class="note-field">主要颜色：<span>${n.noteColor || '未填写'}</span></div>
+                    <div class="note-field">能看见什么：<span>${n.noteSee || '未填写'}</span></div>
+                    <div class="note-field">结果是什么：<span>${n.noteResult || '未填写'}</span> ${resultText}</div>
+                </div>
+            `;
+        });
+    });
+
+    if (html === '<h3>📝 笔记汇总</h3>') {
+        html += '<p style="font-size:13px;color:#7F8C8D;text-align:center;padding:12px 0;">暂无笔记数据</p>';
+    }
+
+    container.innerHTML = html;
+}
+
+// ===== 导出笔记 =====
+function exportNotes() {
+    let text = '色盲测试笔记\n';
+    text += '导出时间：' + new Date().toLocaleString('zh-CN') + '\n';
+    text += '================================\n\n';
+
+    let hasData = false;
+
+    [5, 6].forEach(ver => {
+        const notes = allNotes[ver];
+        if (!notes || notes.length === 0) return;
+        hasData = true;
+
+        const correctCount = notes.filter(n => n.correct).length;
+        text += `【版本 ${ver}】共 ${notes.length} 题，正确 ${correctCount} 题\n`;
+        text += '--------------------------------\n';
+
+        notes.forEach(n => {
+            const resultText = n.correct ? '正确' : `错误（正确答案：${n.answer}）`;
+            text += `第 ${n.index} 题（${n.file}）\n`;
+            text += `  主要颜色是什么：${n.noteColor || '未填写'}\n`;
+            text += `  能看见什么：${n.noteSee || '未填写'}\n`;
+            text += `  结果是什么：${n.noteResult || '未填写'}（${resultText}）\n`;
+            text += '\n';
+        });
+
+        text += '\n';
+    });
+
+    if (!hasData) {
+        alert('暂无笔记数据可导出');
+        return;
+    }
+
+    // 创建下载
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `色盲测试笔记_${new Date().toLocaleDateString('zh-CN').replace(/\//g, '-')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// 回车提交
+document.getElementById('answerInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        if (!isAnswered) submitAnswer();
+    }
+});
+
+// 初始化错题本 badge
+updateWrongBadge();
+</script>
+<style>
+@media (max-width: 768px) {
+    .test-body {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+    .test-image-area, .test-control-area {
+        max-width: 100% !important;
+        width: 100%;
+    }
+}
+</style>
+
+</body>
+</html>
